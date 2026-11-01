@@ -2,7 +2,10 @@
   {
     "slug": "the-veil", "title": "The Veil", "type": "Single", "year": 2026, "cover": "gibbous",
     "artists": ["Luke Grecki", "Flesh", "Stanka"],
-    "links": [],
+    "links": [
+      { "name": "Spotify", "url": "https://open.spotify.com/album/6TTK0sfI5XXMWcjSYCTMo2", "click": "outbound/spotify-album-the-veil" },
+      { "name": "Apple Music", "url": "https://music.apple.com/us/album/the-veil/6829071942", "click": "outbound/apple-music-album-the-veil" }
+    ],
     "tracks": [
       { "title": "The Veil", "file": "the-veil/01-the-veil.mp3", "duration": 268 }
     ]
