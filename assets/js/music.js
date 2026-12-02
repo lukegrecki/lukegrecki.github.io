@@ -5,8 +5,9 @@
 
   // ---------- pixel covers: a small moon and its reflection ----------
   // data-cover="full" (Neon Grotto), "gibbous" (The Veil), "crescent" (A History of Small Feelings), "half" (Stakehouse)
-  // or "waning" (There Is No Tomorrow). Waxing moons are lit on the right, waning ones on the left.
-  var PHASE_AGE = { crescent: 5.5, half: 7.4, gibbous: 11, waning: 24 };   // days into the lunar month
+  // "waning" (There Is No Tomorrow) or "waning-gibbous" (A History of Small Feelings, Mountain Temple Remix).
+  // Waxing moons are lit on the right, waning ones on the left.
+  var PHASE_AGE = { crescent: 5.5, half: 7.4, gibbous: 11, 'waning-gibbous': 18.5, waning: 24 };   // days into the lunar month
   function drawCover(cover) {
     var age = PHASE_AGE[cover.getAttribute('data-cover')];
     var crescent = age !== undefined;   // any partly lit moon

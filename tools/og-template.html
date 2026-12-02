@@ -55,7 +55,12 @@ html.home .og-brand, html.home .og-text { display: none; }
     if (!document.documentElement.classList.contains('home')) document.querySelectorAll('.scene__refl > div').forEach(function (d) {
       if (d.getBoundingClientRect().left < 720) d.remove();
     });
-    document.documentElement.setAttribute('data-ready', '1');
+    // long titles step down in size until they fit on two lines, so they stay clear of the horizon
+    document.fonts.ready.then(function () {
+      var t = document.querySelector('.og-title'), size = 62;
+      while (size > 40 && t.getBoundingClientRect().height > 2.2 * size * 1.04) { size -= 2; t.style.fontSize = size + 'px'; }
+      document.documentElement.setAttribute('data-ready', '1');
+    });
   });
 </script>
 </body>

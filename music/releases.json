@@ -1,5 +1,13 @@
 [
   {
+    "slug": "a-history-of-small-feelings-mountain-temple-remix", "title": "A History of Small Feelings (Mountain Temple Remix)", "type": "Single", "year": 2026, "cover": "waning-gibbous",
+    "artists": ["Luke Grecki"],
+    "links": [],
+    "tracks": [
+      { "title": "A History of Small Feelings (Mountain Temple Remix)", "file": "a-history-of-small-feelings-mountain-temple-remix/01-a-history-of-small-feelings-mountain-temple-remix.mp3", "duration": 136 }
+    ]
+  },
+  {
     "slug": "the-veil", "title": "The Veil", "type": "Single", "year": 2026, "cover": "gibbous",
     "artists": ["Luke Grecki", "Flesh", "Stanka"],
     "links": [
