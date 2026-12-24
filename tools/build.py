@@ -110,10 +110,10 @@ def build_sitemap(poems, releases):
 
 # ---------- music: the Music page listing and one page per release, from music/releases.json ----------
 
-PHASE_WORDS = {'full': 'moon', 'crescent': 'crescent moon', 'half': 'half moon', 'gibbous': 'gibbous moon', 'waning': 'waning crescent moon', 'waning-gibbous': 'waning gibbous moon'}
+PHASE_WORDS = {'full': 'moon', 'crescent': 'crescent moon', 'half': 'half moon', 'gibbous': 'gibbous moon', 'waning': 'waning crescent moon', 'waning-gibbous': 'waning gibbous moon', 'last-quarter': 'last quarter moon'}
 # days into the lunar month for each cover (matches PHASE_AGE in assets/js/music.js)
-MOON_ALT = {'full': 'a full moon', 'crescent': 'a crescent moon', 'half': 'a half moon', 'gibbous': 'a gibbous moon', 'waning': 'a waning crescent moon', 'waning-gibbous': 'a waning gibbous moon'}
-PHASE_AGE = {'full': None, 'crescent': 5.5, 'half': 7.4, 'gibbous': 11, 'waning-gibbous': 18.5, 'waning': 24}
+MOON_ALT = {'full': 'a full moon', 'crescent': 'a crescent moon', 'half': 'a half moon', 'gibbous': 'a gibbous moon', 'waning': 'a waning crescent moon', 'waning-gibbous': 'a waning gibbous moon', 'last-quarter': 'a last quarter moon'}
+PHASE_AGE = {'full': None, 'crescent': 5.5, 'half': 7.4, 'gibbous': 11, 'waning-gibbous': 18.5, 'last-quarter': 22.1, 'waning': 24}
 LUNAR_HALF = 14.782316  # days from new moon to FULL_MOON
 ICON_PLAY = ('<svg class="icon-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">'
              '<path d="M4 2h2v12H4zM6 3h2v10H6zM8 5h2v6H8zM10 7h2v2h-2z" fill="currentColor"/></svg>')
@@ -187,6 +187,11 @@ def cover(r):
 def artists_line(r, indent):
     # a solo release by Luke needs no artist line
     return '' if r['artists'] == ['Luke Grecki'] else f'\n{indent}<p class="release__artists">{e(", ".join(r["artists"]))}</p>'
+
+
+def notes_line(r, indent):
+    # optional liner notes: a line or two, shown on the release's own page under the track count
+    return f'\n{indent}<p class="release__notes">{e(r["notes"])}</p>' if r.get('notes') else ''
 
 
 def music_listing(releases):
@@ -270,7 +275,7 @@ def release_page(releases, k, head_from):
     <div class="release__info">
       <p class="release__kicker pixel">{e(r['type'])} · {r['year']}</p>
       <h1 id="release-title" class="release__title">{e(r['title'])}</h1>{artists_line(r, ind)}
-      <p class="release__meta">{meta}</p>{release_links(r, ind)}
+      <p class="release__meta">{meta}</p>{notes_line(r, ind)}{release_links(r, ind)}
     </div>
   </section>
 

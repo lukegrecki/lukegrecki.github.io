@@ -101,11 +101,12 @@ pip install playwright && playwright install chromium
 - **Add a track or release:** edit `music/releases.json` (newest release first), then run `python3 tools/build.py`. It rewrites the releases on the Music page (between the `<!-- releases -->` markers in `music/index.html`; the heading and intro above them are edited by hand) and writes a page for each release at `music/<slug>/`, with Newer/Older links and a share image showing the moon in the cover's phase. Don't edit those pages directly; the next build overwrites them. For each release:
   - `slug` (its address), `title`, `type` (`EP` or `Single`), `year` and `cover` (see Pixel covers).
   - `artists`: everyone credited, in order. A release by you alone (`["Luke Grecki"]`) shows no artist line. Lock screens show these names too.
+  - `notes` (optional): a line or two of liner notes, shown in italics under the track count on the release's own page. Leave it out for none.
   - `links`: Spotify, Apple Music and so on, each with a `click` name for analytics (`outbound/…`). Leave it `[]` until there are some.
   - `tracks`: `title`, `file` (relative to `assets/audio/`), `duration` in whole seconds (rounded down, as streaming services show it) and, optionally, `poem` (a poem's slug) to add a "Read the poem" link.
   
   Put the MP3s in their own folder under `assets/audio/` (as `assets/audio/a-history-of-small-feelings/` does), encoded at 192 kbps: `ffmpeg -i song.wav -b:a 192k 01-song.mp3`. Tracks never download until someone presses play, and the player handles any number of releases (only one track plays at a time; next and previous stay within a release).
-- **Pixel covers:** `data-cover="full"` draws a full moon, `"crescent"` a crescent, `"half"` a half moon, `"gibbous"` a gibbous moon `"waning-gibbous"` a waning gibbous and `"waning"` a waning crescent (both lit on the left); add more phases in `PHASE_AGE` in `assets/js/music.js`.
+- **Pixel covers:** `data-cover="full"` draws a full moon, `"crescent"` a crescent, `"half"` a half moon, `"gibbous"` a gibbous moon `"waning-gibbous"` a waning gibbous, `"last-quarter"` a waning half moon and `"waning"` a waning crescent (all lit on the left); add more phases in `PHASE_AGE` in `assets/js/music.js`.
 - **Replace a pixel cover with real art:** change `cover()` in `tools/build.py` to return an `<img class="cover" src="…" alt="… cover">` for that release.
 
 ## Publishing (GitHub Pages)

@@ -1,5 +1,13 @@
 [
   {
+    "slug": "riverstone", "title": "riverstone", "type": "Single", "year": 2026, "cover": "last-quarter",
+    "artists": ["Luke Grecki", "Flesh", "Stanka"],
+    "links": [],
+    "tracks": [
+      { "title": "riverstone", "file": "riverstone/01-riverstone.mp3", "duration": 280 }
+    ]
+  },
+  {
     "slug": "a-history-of-small-feelings-mountain-temple-remix", "title": "A History of Small Feelings (Mountain Temple Remix)", "type": "Single", "year": 2026, "cover": "waning-gibbous",
     "artists": ["Luke Grecki"],
     "links": [],
